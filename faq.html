@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions | Sewer Daddy SC</title>
+    <meta name="description" content="Find answers to common plumbing questions for homeowners in Charleston & Summerville, SC. Get DIY tips for drains, toilets, faucets, and water heaters from the experts at Sewer Daddy.">
+    <link rel="canonical" href="https://www.sewerdaddysc.com/faq.html">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <link rel="shortcut icon" href="sd-mascot.head.png" type="image/x-icon"> 
+
+    <!-- All Page Styles are now included directly in this file -->
+    <style>
+        :root {
+            --primary-blue: #0033CC; 
+            --dark-blue: #002D62;
+            --light-blue-bg: #f4f7fa;
+            --accent-red: #d92e2e;
+            --dark-text: #2c3e50;
+            --light-text: #ffffff;
+        }
+        /* --- Universal Box Sizing --- */
+        * {
+            box-sizing: border-box;
+        }
+        body { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; color: var(--dark-text); background-color: #ffffff; line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        
+        /* --- HEADER & NAVIGATION --- */
+        .site-header { position: sticky; top: 0; left: 0; width: 100%; z-index: 1000; background-color: var(--light-text); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .header-top-bar { background-color: var(--light-blue-bg); font-size: 1em; padding: 10px 0; text-align: center; }
+        .header-top-bar .container { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .header-main .container { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+        .logo img { max-height: 80px; width: auto; display: block; }
+        .header-right { display: flex; align-items: center; gap: 30px; }
+        .main-nav ul { margin: 0; padding: 0; list-style: none; display: flex; align-items: baseline; gap: 28px; }
+        .main-nav a { text-decoration: none; color: var(--dark-text); font-weight: 600; font-size: 1.1em; padding: 5px 0; border-bottom: 2px solid transparent; transition: all 0.3s ease; }
+        .main-nav a:hover, .main-nav a.active { color: var(--primary-blue); border-bottom-color: var(--primary-blue); }
+        .cta-button { background-color: var(--accent-red); color: var(--light-text); padding: 14px 32px; font-size: 1.1em; border-radius: 50px; text-decoration: none; font-weight: 700; transition: background-color 0.3s ease, transform 0.3s ease; display: inline-block; text-align: center; white-space: nowrap; }
+        .cta-button:hover { background-color: #b72626; transform: translateY(-2px); }
+        
+        /* --- Dropdown Menu --- */
+        .main-nav li.dropdown { position: relative; }
+        .main-nav li.dropdown:hover > a { color: var(--primary-blue); border-bottom-color: var(--primary-blue); }
+        .dropdown-menu { 
+            display: block !important; opacity: 0; visibility: hidden; pointer-events: none; position: absolute; top: 100%; left: 0; background-color: #ffffff; min-width: 260px; box-shadow: 0 8px 16px rgba(0,0,0,0.15); border-radius: 8px; padding: 10px 0; list-style: none; z-index: 1001; margin-top: 10px; transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+            max-height: 80vh; overflow-y: auto; 
+        }
+        .main-nav li.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; }
+        .dropdown-menu a { color: var(--dark-text); font-size: 1em; padding: 4px 20px; text-decoration: none; display: block; text-align: left; border-bottom: none !important; }
+        .dropdown-menu a:hover { background-color: var(--light-blue-bg); color: var(--primary-blue); }
+
+        /* --- FAQ PAGE STYLES --- */
+        .page-header { padding: 60px 0; text-align: center; background-color: var(--light-blue-bg); border-bottom: 1px solid #e0e0e0; }
+        .page-header h1 { font-size: 3em; color: var(--primary-blue); margin: 0; }
+        .faq-section { padding: 80px 0; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-category-title {
+            font-size: 2.5em;
+            color: var(--dark-blue);
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+        .faq-category-title:first-of-type {
+            margin-top: 0;
+        }
+        .faq-item { border-bottom: 1px solid #e0e0e0; margin-bottom: 20px; padding-bottom: 20px; }
+        .faq-question {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: var(--primary-blue);
+            cursor: pointer;
+            position: relative;
+            padding-right: 30px;
+        }
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 1.5em;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            font-size: 1.1em;
+            padding-top: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 1000px; /* A large value to allow it to expand */
+            padding-top: 20px;
+        }
+        .faq-answer img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        /* --- FOOTER STYLES --- */
+        .site-footer { background-color: var(--dark-blue); color: var(--light-text); padding: 60px 0 20px 0; font-size: 0.9em; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid #4a4a4a; }
+        .footer-column .footer-logo { max-width: 200px; margin-bottom: 15px; }
+        .footer-column h4 { font-size: 1.2em; color: #fff; margin-top: 0; margin-bottom: 20px; text-transform: uppercase; }
+        .footer-column p, .footer-column li { color: #ccc; }
+        .footer-column a { color: #ccc; text-decoration: none; }
+        .footer-column a:hover { color: #fff; text-decoration: underline; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column ul li { margin-bottom: 10px; }
+        .footer-social-links a { font-size: 2em; margin-right: 15px; }
+        .copyright-text { text-align: center; padding-top: 20px; color: #aaa; }
+
+        /* --- MOBILE MENU STYLES --- */
+        .mobile-menu-toggle { display: none; font-size: 1.8em; color: var(--primary-blue); cursor: pointer; background: none; border: none; }
+        #mobile-nav { display: none; }
+
+        /* --- MOBILE RESPONSIVE STYLES --- */
+        @media (max-width: 1024px) {
+            .header-right { display: none; }
+            .mobile-menu-toggle { display: block; }
+            #mobile-nav { position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--dark-blue); box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; }
+            #mobile-nav.active { display: block; max-height: 100vh; }
+            #mobile-nav ul { flex-direction: column; align-items: flex-start; padding: 20px; gap: 0; }
+            #mobile-nav ul li { width: 100%; border-bottom: 1px solid #4a4a4a; }
+            #mobile-nav ul li:last-child { border-bottom: none; }
+            #mobile-nav a { color: var(--light-text); padding: 15px 10px; width: 100%; display: block; }
+            .dropdown-menu { position: static; box-shadow: none; background-color: transparent; border-radius: 0; padding-left: 20px; margin-top: 0; display: none !important; }
+            .main-nav li.dropdown.open > .dropdown-menu { display: block !important; }
+            .dropdown-menu a { padding: 10px 15px; font-size: 0.9em; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-column .footer-logo { margin: 0 auto 15px auto; }
+        }
+
+    </style>
+    
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "How do I unclog a double kitchen sink?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To effectively unclog a double kitchen sink, you need to isolate the pressure from your plunger. Start by plugging one of the drains completely with a wet rag or sink plug. On the other drain, use a cup-style plunger to create a tight seal and plunge vigorously. This directs the full force of the plunging action toward the clog. If this fails, the clog is likely in the P-trap (the U-shaped pipe). Place a bucket underneath it to catch water. Use channel-lock pliers to loosen the two large slip nuts, then remove and clean out the trap. For the stubborn grease buildup common in Summerville, SC kitchens, hot water and dish soap work well. Reinstall the trap, hand-tightening the nuts before a final quarter-turn with pliers—be careful not to overtighten."
+        }
+      },{
+        "@type": "Question",
+        "name": "My bathroom sink is draining slowly. What’s the first thing I should try?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A slow bathroom sink is almost always caused by a buildup of hair and soap scum on the pop-up stopper. Before doing anything else, simply pull the stopper out. If it doesn't lift out, look for a horizontal pivot rod under the sink, unscrew its retaining nut, and pull the rod out slightly. This will free the stopper. Clean the gunk off thoroughly. In nine out of ten cases for homeowners in Charleston, SC, this simple cleaning instantly restores normal drainage."
+        }
+      },{
+        "@type": "Question",
+        "name": "Is it safe to use chemical drain cleaners?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most professional plumbers advise strongly against using liquid chemical drain cleaners. The harsh chemicals can generate intense heat, damaging older metal pipes like the cast iron found in many historic Charleston, SC homes and even warping modern PVC. They are also highly toxic. If the chemical fails to clear the blockage, you're left with a pipe full of corrosive liquid, making it extremely dangerous for a plumber to work on. A drain auger (snake) is a far safer and more effective solution."
+        }
+      },{
+        "@type": "Question",
+        "name": "Why does my toilet keep running?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This is usually caused by a faulty flapper—the rubber seal at the bottom of the tank. Over time, the flapper can degrade and no longer create a tight seal. Replacing a flapper is an easy and inexpensive DIY fix."
+        }
+      },{
+        "@type": "Question",
+        "name": "Why is my water bill suddenly so high?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An unexplained spike in your water bill almost always indicates a hidden leak. The most common culprit by far is a constantly running toilet. Other possibilities include a dripping faucet or a leak in the underground service line between the meter and your house."
+        }
+      }]
+    }
+    </script>
+
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-top-bar">
+            <div class="container">
+                <span>Family-Owned & Operated | Serving Summerville, N. Charleston & Surrounding Areas</span>
+                <a href="tel:1-843-718-5782">Call Us Now: (843) 718-5782</a>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="sewer_daddy_logo_transparent.png" alt="Sewer Daddy SC Logo">
+                    </a>
+                </div>
+                <div class="header-right">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);" class="dropdown-toggle">Plumbing &#9662;</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="backflow-testing.html">Backflow Testing</a></li>
+                                    <li><a href="drain-cleaning.html">Drain Cleaning</a></li>
+                                    <li><a href="faucets-fixtures.html">Faucets & Fixtures</a></li>
+                                    <li><a href="garbage-disposals.html">Garbage Disposals</a></li>
+                                    <li><a href="gas.html">Gas</a></li>
+                                    <li><a href="main-water-line.html">Main Water Line</a></li>
+                                    <li><a href="new-construction-plumbing.html">New Construction Plumbing</a></li>
+                                    <li><a href="repipes.html">Repipes</a></li>
+                                    <li><a href="sump-pumps.html">Sump Pumps</a></li>
+                                    <li><a href="tankless-water-heaters.html">Tankless Water Heaters</a></li>
+                                    <li><a href="water-heaters.html">Water Heaters</a></li>
+                                    <li><a href="water-sewer-replacement.html">Water/Sewer Replacement</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="water-filtration.html">Water Filtration</a></li>
+                            <li class="dropdown active">
+                                <a href="javascript:void(0);" class="dropdown-toggle">Resources &#9662;</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="about.html">About</a></li>
+                                    <li><a href="careers.html">Careers</a></li>
+                                    <li><a href="blogs.html">Blogs</a></li>
+                                    <li><a href="podcast.html">Podcast</a></li>
+                                    <li><a href="faq.html">FAQ</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="financing.html">Financing</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <a href="contact.html" class="cta-button">Book Now</a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <nav id="mobile-nav"></nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Frequently Asked Questions</h1>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="faq-container">
+                
+                <h2 class="faq-category-title">Drains & Clogs</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">1. How do I unclog a double kitchen sink?</div>
+                    <div class="faq-answer">
+                        <p>To effectively unclog a double kitchen sink, you need to isolate the pressure from your plunger. Start by plugging one of the drains completely with a wet rag or sink plug. On the other drain, use a cup-style plunger to create a tight seal and plunge vigorously. This directs the full force of the plunging action toward the clog.</p>
+                        <p>If this fails, the clog is likely in the P-trap (the U-shaped pipe). Place a bucket underneath it to catch water. Use channel-lock pliers to loosen the two large slip nuts, then remove and clean out the trap. For the stubborn grease buildup common in Summerville, SC kitchens, hot water and dish soap work well. Reinstall the trap, hand-tightening the nuts before a final quarter-turn with pliers—be careful not to overtighten.</p>
+                        <img src="double-sink-ptrap.jpg" alt="Diagram showing how to correctly plunge a double kitchen sink by plugging one drain.">
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">2. My bathroom sink is draining slowly. What’s the first thing I should try?</div>
+                    <div class="faq-answer">
+                        <p>A slow bathroom sink is almost always caused by a buildup of hair and soap scum on the pop-up stopper. Before doing anything else, simply pull the stopper out. If it doesn't lift out, look for a horizontal pivot rod under the sink, unscrew its retaining nut, and pull the rod out slightly. This will free the stopper. Clean the gunk off thoroughly. In nine out of ten cases for homeowners in Charleston, SC, this simple cleaning instantly restores normal drainage.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">3. Is it safe to use chemical drain cleaners?</div>
+                    <div class="faq-answer">
+                        <p>Most professional plumbers advise strongly against using liquid chemical drain cleaners. The harsh chemicals can generate intense heat, damaging older metal pipes like the cast iron found in many historic Charleston, SC homes and even warping modern PVC. They are also highly toxic. If the chemical fails to clear the blockage, you're left with a pipe full of corrosive liquid, making it extremely dangerous for a plumber to work on. A drain auger (snake) is a far safer and more effective solution.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">4. How do I use a drain auger (snake) for a sink or tub?</div>
+                    <div class="faq-answer">
+                        <p>A drain auger is an excellent tool for clogs beyond the P-trap.</p>
+                        <p><b>DIY Tip:</b> Remove the drain stopper or overflow plate. Feed the auger cable into the drain until you feel resistance. Lock the cable and turn the handle clockwise, pushing forward gently to break up or hook the clog. Retract the cable, clean the tip, and flush the drain with hot water.</p>
+                        <img src="drain-auger-in-use.jpg" alt="A hand-crank drain auger being fed into a pipe to clear a clog.">
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">5. What’s the difference between a clogged fixture and a main sewer line clog?</div>
+                    <div class="faq-answer">
+                        <p>If only one fixture (like a sink or toilet) is backing up, the clog is likely in that specific branch line. If multiple fixtures in different areas (especially on the ground floor) are backing up, or you hear gurgling noises when using water, you likely have a main sewer line clog.</p>
+                        <p><b>When to Call a Pro:</b> Main sewer line clogs require professional equipment to clear and diagnose potential issues like tree root intrusion or a collapsed pipe.</p>
+                    </div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">6. My garbage disposal is humming but not spinning. What’s wrong?</div>
+                    <div class="faq-answer">
+                        <p>It's likely jammed. First, turn off the power to the disposal at the circuit breaker. Then, look for a small hex-shaped hole on the bottom of the unit. Use the Allen key that came with the disposal (or a standard 1/4" Allen key) to manually turn the blades back and forth to free the jam.</p>
+                    </div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">7. What should I never put down my garbage disposal?</div>
+                    <div class="faq-answer">
+                        <p>Avoid fibrous vegetables (celery, corn husks), starchy foods (potato peels, pasta, rice), coffee grounds, eggshells, and any grease, oil, or fat. These items can create clogs and damage the unit.</p>
+                    </div>
+                </div>
+
+                <h2 class="faq-category-title">Toilets</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">8. Why does my toilet keep running?</div>
+                    <div class="faq-answer">
+                        <p>This is usually caused by a faulty flapper—the rubber seal at the bottom of the tank. Over time, the flapper can degrade and no longer create a tight seal. Replacing a flapper is an easy and inexpensive DIY fix.</p>
+                        <img src="toilet-flapper-and-fill-valve.jpg" alt="Inside of a toilet tank showing the flapper and fill valve mechanism.">
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">9. My toilet has a weak flush. How can I fix it?</div>
+                    <div class="faq-answer">
+                        <p>It could be a low water level in the tank (adjust the float to raise it) or clogged rim jets under the toilet bowl's edge. Use a small wire or Allen key to carefully poke out any mineral deposits from the small holes under the rim.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">10. There's water pooling around the base of my toilet. Is this serious?</div>
+                    <div class="faq-answer">
+                        <p>Yes. This water has passed through the bowl and is unsanitary. The problem is likely a failed wax ring that seals the toilet to the drainpipe.</p>
+                        <p><b>When to Call a Pro:</b> While replacing a wax ring is a DIY project, it requires removing the entire toilet. If you're not comfortable with that, call a plumber to ensure a proper seal and prevent leaks.</p>
+                        <img src="toilet-wax-ring.jpg" alt="A new wax ring being placed on the toilet flange before installation.">
+                    </div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">11. How do I shut the water off to just my toilet?</div>
+                    <div class="faq-answer">
+                        <p>Look for the small oval-shaped valve on the wall or floor behind the toilet, connected to a supply line. Turn this valve clockwise until it stops. This is the fixture shutoff valve.</p>
+                    </div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">12. Can I replace my own toilet?</div>
+                    <div class="faq-answer">
+                        <p><b>DIY Tip:</b> Yes, this is a manageable DIY project. You'll need to turn off the water, drain the toilet, unbolt it from the floor, replace the wax ring, set the new toilet, and bolt it down carefully (don't overtighten and crack the porcelain).</p>
+                    </div>
+                </div>
+                
+                <h2 class="faq-category-title">Faucets & Fixtures</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">13. How do I fix a dripping faucet?</div>
+                    <div class="faq-answer">
+                        <p>The fix depends on the faucet type. For older compression faucets, it's usually a worn-out rubber washer. For newer cartridge, ball, or ceramic disc faucets, you'll need to replace the entire cartridge or O-rings inside the faucet body. This is a very common DIY repair.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">14. Why is the water pressure low in just one sink?</div>
+                    <div class="faq-answer">
+                        <p>The most common cause is a clogged aerator—the small screen on the tip of the faucet. Unscrew the aerator, disassemble it, and clean out any sediment or mineral buildup.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">15. My showerhead is leaking or spraying unevenly. What should I do?</div>
+                    <div class="faq-answer">
+                        <p>For leaks, try tightening the connection or replacing the thread seal tape on the shower arm. For uneven spray, mineral deposits are the culprit. Unscrew the showerhead and soak it overnight in a bowl of white vinegar to dissolve the buildup.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">16. I want to replace my kitchen faucet. Is that a DIY job?</div>
+                    <div class="faq-answer">
+                        <p><b>DIY Tip:</b> Yes, for most people. The hardest part is often working in the cramped space under the sink. You'll need a basin wrench to loosen the old faucet's mounting nuts. Follow the instructions included with your new faucet carefully.</p>
+                    </div>
+                </div>
+
+                <h2 class="faq-category-title">Water Heaters</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">17. Why don't I have any hot water?</div>
+                    <div class="faq-answer">
+                        <p>For an electric heater, a tripped circuit breaker or a failed heating element is the likely cause. For a gas heater, the pilot light may be out. Follow the instructions on the tank to safely relight it. If it won't stay lit, the thermocouple may have failed.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">18. My water heater is making a popping or rumbling noise. Should I be concerned?</div>
+                    <div class="faq-answer">
+                        <p>This is usually caused by sediment buildup at the bottom of the tank. The noise is water trapped under the sediment boiling. This reduces efficiency and can damage the tank. The solution is to have the tank professionally flushed.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">19. My water heater is leaking from the bottom. What do I do?</div>
+                    <div class="faq-answer">
+                        <p>A leak from the tank itself usually means internal corrosion, and the water heater must be replaced. Immediately shut off the water supply to the tank (a valve on the cold water inlet) and the power (at the breaker) or gas supply.</p>
+                    </div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">20. What is a Temperature & Pressure (T&P) Relief Valve?</div>
+                    <div class="faq-answer">
+                        <p>This is a critical safety device on your water heater that opens to release pressure if the temperature or pressure inside the tank gets too high, preventing an explosion. If it's constantly leaking, it needs to be replaced immediately.</p>
+                        <img src="water-heater-tp-valve.jpg" alt="Close-up of a temperature and pressure relief valve on a water heater.">
+                    </div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">21. Should I switch to a tankless water heater?</div>
+                    <div class="faq-answer">
+                        <p>Tankless heaters provide endless hot water and are more energy-efficient since they only heat water on demand. However, the upfront installation cost is significantly higher. They are a great option if you have a high demand for hot water.</p>
+                    </div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">22. Can I install my own gas tankless water heater?</div>
+                    <div class="faq-answer">
+                        <p><b>DO NOT ATTEMPT THIS.</b> This is not a DIY job. A gas water heater conversion involves new gas piping, venting, and plumbing connections. Improper installation can lead to dangerous gas leaks, carbon monoxide poisoning, or fires. This work requires a licensed plumber in Easley.</p>
+                    </div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">23. How often should I drain my water heater?</div>
+                    <div class="faq-answer">
+                        <p>In areas with hard water, it's a good idea to flush your tank water heater annually to remove sediment. This extends its life and improves efficiency.</p>
+                    </div>
+                </div>
+
+                <h2 class="faq-category-title">Pipes & General Plumbing</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">24. How do I shut off the main water supply to my house?</div>
+                    <div class="faq-answer">
+                        <p>Look for the main shutoff valve. It's often located in a basement, crawlspace, or utility closet where the water line enters the house. In Easley, many homes also have a curb-side shutoff in a utility box near the street (this may require a special tool).</p>
+                        <img src="main-water-shutoff-valve.jpg" alt="A red gate valve handle for a home&#39;s main water shutoff.">
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">25. Why are my pipes making a loud banging noise when I turn off the water?</div>
+                    <div class="faq-answer">
+                        <p>This is called "water hammer." It happens when flowing water is stopped abruptly, causing a shockwave. It can damage pipes and joints over time. Installing a water hammer arrestor can solve the problem.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">26. Why is my water pressure low all over the house?</div>
+                    <div class="faq-answer">
+                        <p>It could be a partially closed main shutoff valve or a failing Pressure Reducing Valve (PRV). The PRV is a bell-shaped device installed after the main valve and is responsible for regulating water pressure from the city main.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">27. What should I do if my pipes freeze?</div>
+                    <div class="faq-answer">
+                        <p>First, shut off the main water supply. Open the faucet connected to the frozen pipe. Gently warm the pipe section with a hairdryer, starting from the faucet end and working your way back. Never use an open flame.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">28. What are PEX pipes?</div>
+                    <div class="faq-answer">
+                        <p>PEX is a flexible plastic tubing that has become the standard for new residential construction. It's faster to install, less prone to bursting if frozen, and more corrosion-resistant than copper or galvanized steel.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">29. Can I replace old galvanized iron pipes with PVC or PEX myself?</div>
+                    <div class="faq-answer">
+                        <p><b>When to Call a Pro:</b> This is a major plumbing overhaul that requires cutting into your home's main water lines. It involves specific tools, knowledge of proper connections, and adherence to local plumbing codes in Easley. This job is best left to a licensed professional.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">30. What is that pipe sticking out of my roof?</div>
+                    <div class="faq-answer">
+                        <p>That is a plumbing vent. It allows air to enter the plumbing system, which helps water drain smoothly and prevents sewer gases from entering your home through drain traps.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">31. What is a sewer cleanout, and where can I find it?</div>
+                    <div class="faq-answer">
+                        <p>A sewer cleanout is a capped pipe that provides direct access to your home's main sewer line. It's typically located outside near your home's foundation or in the yard, close to the street.</p>
+                        <img src="sewer-cleanout-pipe.jpg" alt="A capped sewer cleanout pipe located in the yard outside a house.">
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">32. Why does my house smell like sewer gas?</div>
+                    <div class="faq-answer">
+                        <p>This usually means a P-trap in an unused fixture (like a floor drain or guest bathroom sink) has dried out. Run water in all drains for a minute to refill the traps. If the smell persists, you could have a more serious issue, like a cracked vent pipe.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">33. What is "hard water"?</div>
+                    <div class="faq-answer">
+                        <p>For homeowners on Daniel Island, SC, and in Mt. Pleasant, SC, hard water isn't just a nuisance; it can affect your high-end appliances and fixtures. The dissolved minerals in our local water supply are what cause unsightly spots on glass shower doors and chrome faucets. More importantly, this mineral scale builds up inside your tankless water heater, dishwasher, and washing machine, reducing their efficiency and shortening their lifespan.</p>
+                        <p>This same buildup is what causes the common popping noise in traditional water heaters. To protect your investment, we recommend annual descaling for tankless water heaters and flushing for traditional tanks. For a permanent fix, a whole-house water softener will eliminate hard water problems at the source, protecting all of your home's plumbing and appliances.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">34. Do I need a sump pump?</div>
+                    <div class="faq-answer">
+                        <p>In the Lowcountry, where the water table is high, a sump pump is essential for any home with a basement or deep crawlspace prone to flooding. It automatically pumps groundwater away from your foundation.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">35. What is a Pressure Reducing Valve (PRV)?</div>
+                    <div class="faq-answer">
+                        <p>A PRV is a crucial component that reduces the high water pressure from the city main to a safe level for your home's plumbing system (typically 50-75 PSI), protecting your pipes and appliances from damage.</p>
+                        <img src="pressure-reducing-valve-prv.jpg" alt="A bell-shaped pressure reducing valve (PRV) installed on a water line.">
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">36. Why is my water bill suddenly so high?</div>
+                    <div class="faq-answer">
+                        <p>An unexplained spike in your water bill almost always indicates a hidden leak. The most common culprit by far is a constantly running toilet. Other possibilities include a dripping faucet or a leak in the underground service line between the meter and your house.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">37. How can I check for a hidden water leak?</div>
+                    <div class="faq-answer">
+                        <p><b>DIY Tip:</b> Make sure no water is being used in your house. Go to your water meter and look at the leak indicator (often a small triangle or star). If it's spinning, you have a leak.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">38. How often should I replace my washing machine hoses?</div>
+                    <div class="faq-answer">
+                        <p>Standard rubber hoses should be replaced every 3-5 years to prevent a catastrophic burst. For greater peace of mind, especially in second-floor laundry rooms common in new Summerville, SC homes, upgrade to durable, braided stainless steel hoses.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">39. Is it okay to use "flushable" wipes?</div>
+                    <div class="faq-answer">
+                        <p><b>Absolutely not.</b> Plumbers across Charleston, SC, Summerville, SC, and the entire country agree: there is no such thing as a "flushable" wipe. They do not break down like toilet paper and are a leading cause of severe clogs in home and city sewer lines. Always dispose of wipes in the trash.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">40. What should I look for when hiring a plumber?</div>
+                    <div class="faq-answer">
+                        <p>Look for a plumber who is licensed and insured in South Carolina, has a strong reputable history with positive online reviews, and is transparent with a clear, written estimate. It's also wise to choose a plumber with experience in the specific housing types found in your area, whether it's a historic home in Charleston, SC, or a new build on Daniel Island, SC.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <img src="sewer_daddy_logo_transparent.png" alt="Sewer Daddy SC Logo" class="footer-logo">
+                    <p>Charleston's trusted choice for expert plumbing solutions.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Our Offices</h4>
+                    <p>
+                        <strong>Summerville:</strong><br>
+                        512 Miles Jamison Rd.<br>
+                        Summerville, SC 29485
+                    </p>
+                    <p>
+                        <strong>Saint George:</strong><br>
+                        201 South Parler Avenue, Suite A<br>
+                        Saint George, SC 29477
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="blogs.html">Blogs</a></li>
+                        <li><a href="podcast.html">Podcast</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="financing.html">Financing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Get In Touch</h4>
+                    <p>
+                        <a href="tel:1-843-718-5782"><strong>Phone:</strong> (843) 718-5782</a><br>
+                        <a href="mailto:sewerdaddysc@gmail.com"><strong>Email:</strong> sewerdaddysc@gmail.com</a>
+                    </p>
+                    <div class="footer-social-links">
+                        <a href="https://www.facebook.com/767768886903972" target="_blank"><i class="fab fa-facebook-square"></i></a>
+                        <a href="https://www.instagram.com/sewerdaddyllc/" target="_blank"><i class="fab fa-instagram-square"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright-text">
+                <p>Copyright © 2025 Sewer Daddy LLC. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        window.addEventListener('load', function() {
+            // Mobile Menu Logic
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileNavContainer = document.getElementById('mobile-nav');
+            const desktopNav = document.querySelector('.main-nav');
+            
+            if (menuToggle && desktopNav && mobileNavContainer) {
+                mobileNavContainer.innerHTML = desktopNav.innerHTML;
+                
+                menuToggle.addEventListener('click', function() {
+                    mobileNavContainer.classList.toggle('active');
+                });
+
+                const dropdownToggles = mobileNavContainer.querySelectorAll('.dropdown-toggle');
+                dropdownToggles.forEach(toggle => {
+                    toggle.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const parentLi = this.parentElement;
+                        parentLi.classList.toggle('open');
+                    });
+                });
+            }
+        });
+        
+        // FAQ Accordion Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close other open items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    // Toggle the clicked item
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

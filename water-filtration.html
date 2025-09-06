@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Filtration Services | Sewer Daddy SC</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <link rel="shortcut icon" href="sd-mascot.head.png" type="image/x-icon"> 
+
+    <!-- All Page Styles are now included directly in this file -->
+    <style>
+        :root {
+            --primary-blue: #0033CC; 
+            --dark-blue: #002D62;
+            --light-blue-bg: #f4f7fa;
+            --accent-red: #d92e2e;
+            --dark-text: #2c3e50;
+            --light-text: #ffffff;
+        }
+        body { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; color: var(--dark-text); background-color: #ffffff; line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        
+        /* --- HEADER & NAVIGATION --- */
+        .site-header { position: sticky; top: 0; left: 0; width: 100%; z-index: 1000; background-color: var(--light-text); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .header-top-bar { background-color: var(--light-blue-bg); font-size: 1em; padding: 10px 0; text-align: center; }
+        .header-top-bar .container { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .header-main .container { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+        .logo img { max-height: 80px; width: auto; display: block; }
+        .header-right { display: flex; align-items: center; gap: 30px; }
+        .main-nav ul { margin: 0; padding: 0; list-style: none; display: flex; align-items: baseline; gap: 28px; }
+        .main-nav a { text-decoration: none; color: var(--dark-text); font-weight: 600; font-size: 1.1em; padding: 5px 0; border-bottom: 2px solid transparent; transition: all 0.3s ease; }
+        .main-nav a:hover, .main-nav a.active { color: var(--primary-blue); border-bottom-color: var(--primary-blue); }
+        .cta-button { background-color: var(--accent-red); color: var(--light-text); padding: 14px 32px; font-size: 1.1em; border-radius: 50px; text-decoration: none; font-weight: 700; transition: background-color 0.3s ease, transform 0.3s ease; display: inline-block; text-align: center; white-space: nowrap; }
+        .cta-button:hover { background-color: #b72626; transform: translateY(-2px); }
+        
+        /* --- Dropdown Menu --- */
+        .main-nav li.dropdown { position: relative; }
+        .main-nav li.dropdown:hover > a { color: var(--primary-blue); border-bottom-color: var(--primary-blue); }
+        .dropdown-menu { 
+            display: block !important; opacity: 0; visibility: hidden; pointer-events: none; position: absolute; top: 100%; left: 0; background-color: #ffffff; min-width: 260px; box-shadow: 0 8px 16px rgba(0,0,0,0.15); border-radius: 8px; padding: 10px 0; list-style: none; z-index: 1001; margin-top: 10px; transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+            max-height: 80vh; overflow-y: auto; 
+        }
+        .main-nav li.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; }
+        .dropdown-menu a { color: var(--dark-text); font-size: 1em; padding: 4px 20px; text-decoration: none; display: block; text-align: left; border-bottom: none !important; }
+        .dropdown-menu a:hover { background-color: var(--light-blue-bg); color: var(--primary-blue); }
+
+        /* --- HERO SECTIONS --- */
+        .hero-section { position: relative; background-size: cover; background-position: center; color: var(--light-text); text-align: center; padding: 100px 0; display: flex; align-items: center; justify-content: center; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 51, 204, 0.75); }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero-headline { font-size: 3.5em; font-weight: 700; line-height: 1.2; margin: 0 0 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-subheadline { font-size: 1.4em; font-weight: 400; margin: 0 0 30px 0; opacity: 0.9; }
+        .hero-cta-container { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
+        
+        /* --- Water Filtration Page Hero --- */
+        .hero-water {
+            background-image: url('sewer-daddy-van.webp');
+            background-position: center center;
+        }
+
+        /* --- PAGE CONTENT SECTIONS --- */
+        .page-section { padding: 80px 0; }
+        .bg-light-blue { background-color: var(--light-blue-bg); }
+        .two-column-layout { display: flex; align-items: center; gap: 60px; }
+        .two-column-layout .text-column, .two-column-layout .image-column { flex: 1; }
+        .two-column-layout h3 { font-size: 2.2em; margin-top: 0; margin-bottom: 15px; color: var(--primary-blue); line-height: 1.3; }
+        .two-column-layout p { font-size: 1.1em; line-height: 1.8; margin-bottom: 25px; }
+        .two-column-layout .image-column img { width: 100%; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .image-column figure { margin: 0; }
+        .image-column figcaption { font-style: italic; font-size: 0.9em; text-align: center; color: #666; margin-top: 10px; }
+        
+        /* --- HALO 5 Section Styles --- */
+        .section-intro-text { text-align: center; max-width: 800px; margin: 0 auto 60px auto; }
+        .section-intro-text h2 { font-size: 2.8em; font-weight: 700; color: var(--primary-blue); margin-bottom: 10px; }
+        .section-intro-text .subtitle { font-size: 1.3em; color: var(--dark-text); opacity: 0.9; }
+        .stages-list { list-style: none; padding: 0; margin: 0; counter-reset: stage-counter; }
+        .stages-list li { position: relative; padding-left: 45px; margin-bottom: 25px; }
+        .stages-list li::before { counter-increment: stage-counter; content: counter(stage-counter); position: absolute; left: 0; top: 0; width: 30px; height: 30px; background-color: var(--primary-blue); color: #ffffff; border-radius: 50%; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .stages-list li strong { font-size: 1.3em; display: block; margin-bottom: 5px; }
+        .stages-list li p { margin-bottom: 0; font-size: 1em; }
+
+        /* --- FOOTER STYLES --- */
+        .site-footer {
+            background-color: var(--dark-blue);
+            color: var(--light-text);
+            padding: 60px 0 20px 0;
+            font-size: 0.9em;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #4a4a4a;
+        }
+        .footer-column .footer-logo { max-width: 200px; margin-bottom: 15px; }
+        .footer-column h4 { font-size: 1.2em; color: #fff; margin-top: 0; margin-bottom: 20px; text-transform: uppercase; }
+        .footer-column p, .footer-column li { color: #ccc; }
+        .footer-column a { color: #ccc; text-decoration: none; }
+        .footer-column a:hover { color: #fff; text-decoration: underline; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column ul li { margin-bottom: 10px; }
+        .footer-social-links a { font-size: 2em; margin-right: 15px; }
+        .copyright-text { text-align: center; padding-top: 20px; color: #aaa; }
+
+        /* --- MOBILE MENU STYLES --- */
+        .mobile-menu-toggle { display: none; font-size: 1.8em; color: var(--primary-blue); cursor: pointer; background: none; border: none; }
+        #mobile-nav { display: none; }
+
+        /* --- MOBILE RESPONSIVE STYLES --- */
+        @media (max-width: 1024px) {
+            .header-right { display: none; }
+            .mobile-menu-toggle { display: block; }
+            #mobile-nav { position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--dark-blue); box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; }
+            #mobile-nav.active { display: block; max-height: 100vh; }
+            #mobile-nav ul { flex-direction: column; align-items: flex-start; padding: 20px; gap: 0; }
+            #mobile-nav ul li { width: 100%; border-bottom: 1px solid #4a4a4a; }
+            #mobile-nav ul li:last-child { border-bottom: none; }
+            #mobile-nav a { color: var(--light-text); padding: 15px 10px; width: 100%; display: block; }
+            .dropdown-menu { position: static; box-shadow: none; background-color: transparent; border-radius: 0; padding-left: 20px; margin-top: 0; display: none !important; }
+            .main-nav li.dropdown.open > .dropdown-menu { display: block !important; }
+            .dropdown-menu a { padding: 10px 15px; font-size: 0.9em; }
+            .two-column-layout { flex-direction: column !important; }
+            .hero-headline { font-size: 2.5em; }
+            .hero-subheadline { font-size: 1.1em; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-column .footer-logo { margin: 0 auto 15px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-top-bar">
+             <div class="container">
+                <span>Family-Owned & Operated | Serving Summerville, N. Charleston & Surrounding Areas</span>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="sewer_daddy_logo_transparent.png" alt="Sewer Daddy SC Logo">
+                    </a>
+                </div>
+                <div class="header-right">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);" class="dropdown-toggle">Plumbing &#9662;</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="backflow-testing.html">Backflow Testing</a></li>
+                                    <li><a href="drain-cleaning.html">Drain Cleaning</a></li>
+                                    <li><a href="faucets-fixtures.html">Faucets & Fixtures</a></li>
+                                    <li><a href="garbage-disposals.html">Garbage Disposals</a></li>
+                                    <li><a href="gas.html">Gas</a></li>
+                                    <li><a href="main-water-line.html">Main Water Line</a></li>
+                                    <li><a href="new-construction-plumbing.html">New Construction Plumbing</a></li>
+                                    <li><a href="repipes.html">Repipes</a></li>
+                                    <li><a href="sump-pumps.html">Sump Pumps</a></li>
+                                    <li><a href="tankless-water-heaters.html">Tankless Water Heaters</a></li>
+                                    <li><a href="water-heaters.html">Water Heaters</a></li>
+                                    <li><a href="water-sewer-replacement.html">Water/Sewer Replacement</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="water-filtration.html" class="active">Water Filtration</a></li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);" class="dropdown-toggle">Resources &#9662;</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="about.html">About</a></li>
+                                    <li><a href="careers.html">Careers</a></li>
+                                    <li><a href="blogs.html">Blogs</a></li>
+                                    <li><a href="podcast.html">Podcast</a></li>
+                                    <li><a href="faq.html">FAQ</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="financing.html">Financing</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <a href="contact.html" class="cta-button">Book Now</a>
+                </div>
+                <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <nav id="mobile-nav"></nav>
+    </header>
+
+    <main>
+        <section class="hero-section hero-water">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1>What's Really In Your Water?</h1>
+                <p class="hero-subheadline">Standard tests can miss harmful contaminants. Our FREE 82-Point Water Analysis reveals the truth about your water quality so we can recommend the perfect solution for your home.</p>                
+                <div class="hero-cta-container">
+                    <a href="contact.html" class="cta-button hero-cta">Schedule Your Free Water Analysis</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="page-section">
+            <div class="container">
+                <div class="two-column-layout">
+                    <div class="text-column">
+                        <h3>The Problem with Standard Water Tests</h3>
+                        <p>Your water might look perfectly clear, but it can still carry a host of unwanted contaminants. Basic "swimming pool type" tests can't detect a wide range of issues like bacteria, heavy metals, rust, iron, and numerous known carcinogens.</p>
+                        <h3>The Sewer Daddy Solution: A Scientific Approach</h3>
+                        <p>We don't guess when it comes to your family's health. Our professional, 82-point water analysis provides a detailed and accurate report of your water's quality. This data-driven approach allows us to recommend the perfect filtration system tailored specifically to solve the unique problems of your home's water supply.</p>
+                        <a href="contact.html" class="cta-button">Claim Your Free 82-Point Check</a>
+                    </div>
+                    <div class="image-column">
+                        <figure>
+                            <img src="ice-cubes-new.png" alt="A side-by-side comparison of cloudy ice cubes and clear, pure ice cubes in glasses.">
+                            <figcaption>Guess which glass of ice is made with filtered water?</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section bg-light-blue">
+            <div class="container">
+                <div class="section-intro-text">
+                    <h2>Our Premier Solution: The HALO 5</h2>
+                    <p class="subtitle">For homes that require comprehensive treatment, we proudly recommend the HALO 5 — a whole-house, maintenance-free system with a 10-year warranty.</p>
+                </div>
+                <div class="two-column-layout">
+                    <div class="image-column">
+                        <img src="halo-5-system.webp" alt="A professional installation of a HALO 5 whole-house water filtration system.">
+                    </div>
+                    <div class="text-column">
+                        <h3>Five Stages of Advanced Filtration & Conditioning</h3>
+                        <ul class="stages-list">
+                            <li>
+                                <strong>Stage 1: Granular Activated Carbon (GAC)</strong>
+                                <p>Reduces chlorine, chloramines, heavy metals, pesticides, and unpleasant odors and tastes from your water.</p>
+                            </li>
+                            <li>
+                                <strong>Stage 2: High Activity Carbon (HAC)</strong>
+                                <p>Successfully reduces free chlorine and gives your water a clean, fresh taste with a high "polish."</p>
+                            </li>
+                            <li>
+                                <strong>Stage 3: HALO AG Plus</strong>
+                                <p>This all-natural media is highly efficient at removing suspended matter and turbidity (cloudiness) down to 5 microns or less.</p>
+                            </li>
+                             <li>
+                                <strong>Stage 4: High Density Garnet</strong>
+                                <p>A high-hardness granular media that filters contaminants down to the 10-20 micron range and provides a support bed for the other layers.</p>
+                            </li>
+                             <li>
+                                <strong>Stage 5: HALO ION Conditioner</strong>
+                                <p>An eco-friendly solution that uses magnetic fields to condition hard water. This protects pipes and appliances from damaging scale buildup and can even dissolve existing scale over time.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <img src="sewer_daddy_logo_transparent.png" alt="Sewer Daddy SC Logo" class="footer-logo">
+                    <p>Charleston's trusted choice for expert plumbing solutions.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Our Offices</h4>
+                    <p>
+                        <strong>Summerville:</strong><br>
+                        512 Miles Jamison Rd.<br>
+                        Summerville, SC 29485
+                    </p>
+                    <p>
+                        <strong>Saint George:</strong><br>
+                        201 South Parler Avenue, Suite A<br>
+                        Saint George, SC 29477
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="blogs.html">Blogs</a></li>
+                        <li><a href="podcast.html">Podcast</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="financing.html">Financing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Get In Touch</h4>
+                    <p>
+                        <a href="tel:1-843-718-5782"><strong>Phone:</strong> (843) 718-5782</a><br>
+                        <a href="mailto:sewerdaddysc@gmail.com"><strong>Email:</strong> sewerdaddysc@gmail.com</a>
+                    </p>
+                    <div class="footer-social-links">
+                        <a href="https://www.facebook.com/767768886903972" target="_blank"><i class="fab fa-facebook-square"></i></a>
+                        <a href="https://www.instagram.com/sewerdaddyllc/" target="_blank"><i class="fab fa-instagram-square"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright-text">
+                <p>Copyright © 2025 Sewer Daddy LLC. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        window.addEventListener('load', function() {
+            // Mobile Menu Logic
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileNavContainer = document.getElementById('mobile-nav');
+            const desktopNav = document.querySelector('.main-nav');
+            
+            if (menuToggle && desktopNav && mobileNavContainer) {
+                mobileNavContainer.innerHTML = desktopNav.innerHTML;
+                
+                menuToggle.addEventListener('click', function() {
+                    mobileNavContainer.classList.toggle('active');
+                });
+
+                const dropdownToggles = mobileNavContainer.querySelectorAll('.dropdown-toggle');
+                dropdownToggles.forEach(toggle => {
+                    toggle.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const parentLi = this.parentElement;
+                        parentLi.classList.toggle('open');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
